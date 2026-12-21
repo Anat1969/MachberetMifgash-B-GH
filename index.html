@@ -421,7 +421,7 @@
         e.preventDefault();
         go(Number(a.hash.slice(6)), true);
       }));
-      const follow = () => { const n = fromHash(); if (n && n !== state.step) go(n, false); };
+      const follow = () => { const n = fromHash() || (history.state && history.state.step); if (n && n !== state.step) go(n, false); };
       window.addEventListener('popstate', follow);
       window.addEventListener('hashchange', follow);
 
@@ -565,7 +565,8 @@
 
       fill();
       state.step = fromHash() || (state.step >= 1 && state.step <= LAST ? state.step : 1);
-      history.replaceState(null, '', '#step-' + state.step);
+      /* בלי עוגן בכניסה ראשונה, אחרת הדפדפן גולל ומדלג על הכותרת */
+      history.replaceState({ step: state.step }, '');
       $('nav').hidden = false;
       render();
     })();
